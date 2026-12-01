@@ -25,7 +25,7 @@ Each feature in M7 to M10 is drawn in the prototype and approved before it's bui
 
 ## M7: Bring work in, send it out
 
-- [ ] Write a chapter in Hedgequill and post it to AO3, the check left over from M5.
+- [x] Write a chapter in Hedgequill and post it to AO3, the check left over from M5. The owner posted one as an AO3 draft, which keeps it private, on 2026-12-01: its paragraphs and dialogue came through as written, with no stray markers or HTML.
 - [ ] Keep notes in Hedgequill with lists, checklists, code, tables and the reading view, the check left over from M6.
 - [x] Paste from Google Docs or Word keeps italics and bold: Hedgequill reads the HTML they put on the clipboard and writes Markdown markers. Everything else comes in as plain text. Real captures from both paste to the same Markdown; Google Docs marks a heading bold where Word doesn't, so a heading's bold is dropped (2026-12-01).
 - [x] Copy for a beta reader: the chapter's HTML goes on the clipboard as rich text, so it pastes into Google Docs or an email with its italics. Settle first that Avalonia can put HTML on the clipboard on both systems under NativeAOT.
