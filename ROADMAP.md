@@ -18,6 +18,7 @@ What the design must protect, in this order when two conflict. Everything else g
 | 1.0.1 | 2026-11-16 | A long scene's first lines stay in view as it scrolls under the title ([#11](https://github.com/hazeliscoding/hedgequill/pull/11)). |
 | 1.0.2 | 2026-11-18 | Right-click menus and the navigator's More menu show their items again, and Escape leaves focus mode from a chapter's overview too ([#16](https://github.com/hazeliscoding/hedgequill/pull/16)). |
 | 1.1.0 | 2026-11-18 | M6, in [#17](https://github.com/hazeliscoding/hedgequill/pull/17): lists, checklists, code and tables on a page, and a reading view for Notes and Research pages. Quotes show in italic in the AO3 preview ([#18](https://github.com/hazeliscoding/hedgequill/pull/18)). |
+| 1.2.0 | 2026-12-01 | M7's features, in [#20](https://github.com/hazeliscoding/hedgequill/pull/20): paste from Google Docs or Word keeps italics and bold, Copy for a beta reader puts a chapter on the clipboard as rich text, and `<!-- comments -->` to yourself stay out of what's posted. |
 
 M0 to M5's checklists, "Done when" lines and evidence are in `git show v1.0.1:ROADMAP.md`, and M6's in `git show v1.1.0:ROADMAP.md`. 1.0.0 installed on clean Windows and macOS runners and updated itself to a test 1.0.1 when closed ([run](https://github.com/hazeliscoding/hedgequill/actions/runs/43965594186)). In the typing probe, 1.1.0 measured within noise of 1.0.2 on the same day. M5's last check, a chapter written in Hedgequill and posted to AO3, moved to M7, and so did M6's, keeping notes with its Markdown.
 
@@ -25,8 +26,8 @@ Each feature in M7 to M10 is drawn in the prototype and approved before it's bui
 
 ## M7: Bring work in, send it out
 
-- [x] Write a chapter in Hedgequill and post it to AO3, the check left over from M5. The owner posted one as an AO3 draft, which keeps it private, on 2026-12-01: its paragraphs and dialogue came through as written, with no stray markers or HTML.
-- [ ] Keep notes in Hedgequill with lists, checklists, code, tables and the reading view, the check left over from M6.
+- [x] Write a chapter in Hedgequill and post it to AO3, the check left over from M5. The owner posted one as an AO3 draft, which keeps it private, on 2026-12-01: its paragraphs and dialogue came through as written, with no stray markers or HTML, and AO3's word count matched Hedgequill's.
+- [x] Keep notes in Hedgequill with lists, checklists, code, tables and the reading view, the check left over from M6. The owner has (2026-12-01).
 - [x] Paste from Google Docs or Word keeps italics and bold: Hedgequill reads the HTML they put on the clipboard and writes Markdown markers. Everything else comes in as plain text. Real captures from both paste to the same Markdown; Google Docs marks a heading bold where Word doesn't, so a heading's bold is dropped (2026-12-01).
 - [x] Copy for a beta reader: the chapter's HTML goes on the clipboard as rich text, so it pastes into Google Docs or an email with its italics. Settle first that Avalonia can put HTML on the clipboard on both systems under NativeAOT.
 - [x] Comments to yourself: Markdown's `<!-- -->` comments, faded in the editor and left out of AO3 HTML and the beta reader's copy. The word count comes from the same HTML, so it leaves them out too.
