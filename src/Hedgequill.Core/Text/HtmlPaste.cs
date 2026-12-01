@@ -32,6 +32,9 @@ public static partial class HtmlPaste
                 if (hidden == 0)
                 {
                     var (bold, italic) = open.Count > 0 ? (open[^1].Bold, open[^1].Italic) : (false, false);
+
+                    // A heading's weight is its style, not emphasis: Google Docs marks it bold and Word doesn't.
+                    bold &= !open.Any(tag => tag.Name is "h1" or "h2" or "h3" or "h4" or "h5" or "h6");
                     runs.Add(new Run(Collapse(Decode(html[i..next])), bold, italic));
                 }
 
