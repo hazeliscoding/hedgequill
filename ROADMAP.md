@@ -56,6 +56,7 @@ Each feature in M7 to M10 is drawn in the prototype and approved before it's bui
 ## M10: More places to run it
 
 - [ ] Linux. Avalonia and Velopack support it. Settle first who tests it, and which spell checker it uses, since Hedgequill ships no dictionaries.
+  - The code font must resolve to a monospaced face. On Ubuntu, Avalonia picks Noto Sans for `Cascadia Mono, Consolas, Menlo, monospace`, so tables and code blocks don't line up ([#22](https://github.com/hazeliscoding/hedgequill/issues/22)). Add a Linux face to the list, or ship one beside Cardo and Gloock, then drop the table test's skip on Linux.
 - [ ] A winget package. Settle first who updates the install: Velopack updates Hedgequill in place, and a winget upgrade must not fight it.
 - [ ] A mascot, if the owner wants one: a hedgehog figure to go with the spiny quill, added to `docs/brand/`.
 
