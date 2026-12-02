@@ -31,6 +31,7 @@ public class RecentTests
         using var temp = new TempFolder();
         var recent = new RecentProjects(temp["settings"]);
         var project = Project.Create(temp["stories"], "First Light");
+        Assert.SkipUnless(Directory.Exists(project.Folder.ToUpperInvariant()), "This file system tells letter case apart, so the upper-cased path is another folder.");
 
         recent.Add(project, Now.AddHours(-1));
         recent.Add(Project.Open(project.Folder.ToUpperInvariant()), Now);
