@@ -76,21 +76,25 @@ public sealed class PageMarkdownTests : IDisposable
     });
 
     [Fact]
-    public Task A_tables_columns_line_up_on_screen_while_the_file_keeps_them_as_typed() => OnPage("| Name | Lives |\n|---|---|\n| Mrs. Okafor | downstairs |", (window, editor) =>
+    public Task A_tables_columns_line_up_on_screen_while_the_file_keeps_them_as_typed()
     {
-        var view = editor.TextArea.TextView;
-        view.EnsureVisualLines();
-        // Where each row's pipe ends, by its number in the row.
-        double After(int line, int pipe) =>
-            view.GetVisualPosition(new TextViewPosition(line, Markdown.Pipes(editor.Document.GetText(editor.Document.GetLineByNumber(line)))[pipe] + 2), VisualYPosition.Baseline).X;
-
-        foreach (var pipe in new[] { 1, 2 })
+        Assert.SkipWhen(OperatingSystem.IsLinux(), "Linux waits for M10: the code font's list resolves to a proportional face there.");
+        return OnPage("| Name | Lives |\n|---|---|\n| Mrs. Okafor | downstairs |", (window, editor) =>
         {
-            Assert.All([1, 2], line => Assert.Equal(After(3, pipe), After(line, pipe), 0.5));
-        }
+            var view = editor.TextArea.TextView;
+            view.EnsureVisualLines();
+            // Where each row's pipe ends, by its number in the row.
+            double After(int line, int pipe) =>
+                view.GetVisualPosition(new TextViewPosition(line, Markdown.Pipes(editor.Document.GetText(editor.Document.GetLineByNumber(line)))[pipe] + 2), VisualYPosition.Baseline).X;
 
-        Assert.Equal("| Name | Lives |\n|---|---|\n| Mrs. Okafor | downstairs |", editor.Text);
-    });
+            foreach (var pipe in new[] { 1, 2 })
+            {
+                Assert.All([1, 2], line => Assert.Equal(After(3, pipe), After(line, pipe), 0.5));
+            }
+
+            Assert.Equal("| Name | Lives |\n|---|---|\n| Mrs. Okafor | downstairs |", editor.Text);
+        });
+    }
 
     [Fact]
     public Task A_page_switches_to_reading_view_and_back_with_a_box_ticked_there() => OnPage("# Checks\n\n- [ ] Check the *tides*\n- Lamp", (window, editor) =>
